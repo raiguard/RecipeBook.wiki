@@ -7,7 +7,7 @@ See the [Factorio documentation](https://lua-api.factorio.com/latest/LuaRemote.h
 ## Functions
 ### open_info_gui
 ```LUA
-remote.call('RecipeBook', 'open_gui', category, object_name[, source_data])
+remote.call('RecipeBook', 'open_info_gui', category, object_name[, source_data])
 ```
 
 Opens the recipe book to a given object.
