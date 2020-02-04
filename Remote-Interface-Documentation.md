@@ -37,7 +37,7 @@ The `source_data` table has a few required members:
 Beyond these, you can include as much or as little data as you would like, as per your needs.
 
 For each GUI that you use as a source, you will need to add a key to your mod's locale under the `[rb-remote]` section. Prefix it with `source-`, then your mod's name appended with `-`, then the gui name. Example:
-```
+```INI
 [rb-remote]
 source-FactoryPlanner-main=Factory Planner
 source-FactoryPlanner-recipe_picker=recipe picker
