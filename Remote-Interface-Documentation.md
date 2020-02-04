@@ -18,7 +18,7 @@ Opens the recipe book to a given object.
 - success :: _[boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: If the GUI was successfully opened.
 
 ### reopen_source_event
-`remote.call('RecipeBook`, `reopen_source_event`)`
+`remote.call('RecipeBook', 'reopen_source_event')`
 
 Returns an event ID for the [`reopen_source_event`](#reopen_source_event-1) event.
 
