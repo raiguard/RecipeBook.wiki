@@ -6,7 +6,9 @@ See the [Factorio documentation](https://lua-api.factorio.com/latest/LuaRemote.h
 
 ## Functions
 ### open_gui
-`remote.call('RecipeBook', 'open_gui', type, category, object_name[, source_data])`
+```LUA
+remote.call('RecipeBook', 'open_gui', type, category, object_name[, source_data])
+```
 
 Opens the recipe book to a given object.
 #### Parameters
@@ -18,7 +20,9 @@ Opens the recipe book to a given object.
 - success :: _[boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: If the GUI was successfully opened.
 
 ### reopen_source_event
-`remote.call('RecipeBook', 'reopen_source_event')`
+```LUA
+remote.call('RecipeBook', 'reopen_source_event')
+```
 
 Returns an event ID for the [`reopen_source_event`](#reopen_source_event-1) event.
 
