@@ -5,33 +5,32 @@ The remote interface is named `RecipeBook`.
 See the [Factorio documentation](https://lua-api.factorio.com/latest/LuaRemote.html) for instructions on using remote interfaces.
 
 ## Functions
-### open_gui
+### open_info_gui
 ```LUA
-remote.call('RecipeBook', 'open_gui', type, category, object_name[, source_data])
+remote.call('RecipeBook', 'open_gui', category, object_name[, source_data])
 ```
 
 Opens the recipe book to a given object.
 #### Parameters
-- type :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The type of GUI to open. Must be one of `search` or `info`.
-- category :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The category to open to. Optional if type is `search`, in which case it will open to the default 
+- category :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The category to open to. Must be one of `crafter`, `material`, or `recipe`.
 - object_name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The internal prototype name of the object to open to (e.g. `iron-plate` or `assembling-machine-3`).
-- source_data :: _[source_data](#source_data-table)_ (optional): Data to be provided when `reopen_source_event` is fired. See below for more information.
-#### Returns
-- success :: _[boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: If the GUI was successfully opened.
+- source_data :: _[source_data](#source_data-table)_ (optional): Data to be provided when `reopen_source_event` is fired. Controls the behavior of the back button. See below for more information.
 
 ### reopen_source_event
 ```LUA
 remote.call('RecipeBook', 'reopen_source_event')
 ```
 
-Returns an event ID for the [`reopen_source_event`](#reopen_source_event-1) event.
+Returns an event ID for the [`reopen_source_event`](#reopen_source_event-1) event, for use in `script.on_event()`.
+#### Returns
+- id :: _[int](https://lua-api.factorio.com/latest/Builtin-Types.html#int)_: The event ID.
 
 ## Events
 ### reopen_source_event
 This event is called when the back button is clicked to reopen the "source" of the history. For example, when you click something in Recipe Book's search GUI and it opens the info GUI, the search GUI is marked as the "source", so when you click the back button, it will reopen that GUI. You can use this event to re-open your GUI in this manner.
 #### Event table
 - player_index :: _[int](https://lua-api.factorio.com/latest/Builtin-Types.html#int)_: The player whose GUI is being triggered.
-- source_data :: _[source_data](#source_data-table)_: The source_data table that you provided in [`open_gui`](##open_guitype-category-object_name-source_data).
+- source_data :: _[source_data](#source_data-table)_: The source_data table that you provided in [`open_info_gui`](#open_info_gui).
 
 ## source_data table
 The `source_data` table has a few required members:
