@@ -7,11 +7,12 @@ See the [Factorio documentation](https://lua-api.factorio.com/latest/LuaRemote.h
 ## Functions
 ### open_info_gui
 ```LUA
-remote.call('RecipeBook', 'open_info_gui', category, object_name[, source_data])
+remote.call('RecipeBook', 'open_info_gui', player_index, category, object_name[, source_data])
 ```
 
 Opens the recipe book to a given object.
 #### Parameters
+- player_index :: _[int](https://lua-api.factorio.com/latest/Builtin-Types.html#int)_: The player to open the GUI for.
 - category :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The category to open to. Must be one of `crafter`, `material`, or `recipe`.
 - object_name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The internal prototype name of the object to open to (e.g. `iron-plate` or `assembling-machine-3`).
 - source_data :: _[source_data](#source_data-table)_ (optional): Data to be provided when `reopen_source_event` is fired. Controls the behavior of the back button. See below for more information.
