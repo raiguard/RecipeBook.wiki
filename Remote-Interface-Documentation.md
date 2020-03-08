@@ -34,13 +34,13 @@ script.on_event(remote.call('RecipeBook', 'reopen_source_event'), handler)
 To avoid issues with mod load order, it is recommended that you register interface events in `on_init` and `on_load`. That way the interface is guaranteed to be loaded by the time you call it:
 ```LUA
 script.on_init(function()
-  if script.active_mods['RecipeBook'] then
+  if script.active_mods['RecipeBook'] and remote.call('RecipeBook', 'version') == 1 then
     script.on_event(remote.call('RecipeBook', 'reopen_source_event'), handler)
   end  
 end)
 
 script.on_load(function()
-  if script.active_mods['RecipeBook'] then
+  if script.active_mods['RecipeBook'] and remote.call('RecipeBook', 'version') == 1 then
     script.on_event(remote.call('RecipeBook', 'reopen_source_event'), handler)
   end  
 end)
