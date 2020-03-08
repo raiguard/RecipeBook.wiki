@@ -66,6 +66,6 @@ source-FactoryPlanner-main=Factory Planner
 source-FactoryPlanner-recipe_picker=recipe picker
 ```
 The name that you provide in this manner will be shown in the tooltip of the back button:  
-_TODO: ADD IMAGE_
+![](https://raw.githubusercontent.com/raiguard/Factorio-RecipeBook/master/screenshots/wiki/back-button-tooltip.png)
 
 If you choose _not_ to include a `source_data` table, the back button will simply disable itself. This is appropriate when your mod's GUI does not actually close when the recipe book opens.
