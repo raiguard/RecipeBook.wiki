@@ -17,16 +17,35 @@ Opens the recipe book to a given object.
 - object_name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The internal prototype name of the object to open to (e.g. `iron-plate` or `assembling-machine-3`).
 - source_data :: _[source_data](#source_data-table)_ (optional): Data to be provided when `reopen_source_event` is fired. Controls the behavior of the back button. See below for more information.
 
-### reopen_source_event
+### version
 ```LUA
-remote.call('RecipeBook', 'reopen_source_event')
+remote.call('RecipeBook', 'version')
 ```
 
-Returns an event ID for the [`reopen_source_event`](#reopen_source_event-1) event, for use in `script.on_event()`.
+Returns the current interface version. This number will increase if a backwards-incompatible change is made to the interface. Recommended usage is to check against this version number and disable compatibility if the version is higher than what you support, to avoid errors.
 #### Returns
-- id :: _[int](https://lua-api.factorio.com/latest/Builtin-Types.html#int)_: The event ID.
+- version :: _[int](https://lua-api.factorio.com/latest/Builtin-Types.html#int)_: The current interface version.
 
 ## Events
+Events are used by calling the remote interface when registering a handler. The call will return an event ID for that event:
+```LUA
+script.on_event(remote.call('RecipeBook', 'reopen_source_event'), handler)
+```
+To avoid issues with mod load order, it is recommended that you register interface events in `on_init` and `on_load`. That way the interface is guaranteed to be loaded by the time you call it:
+```LUA
+script.on_init(function()
+  if script.active_mods['RecipeBook'] then
+    script.on_event(remote.call('RecipeBook', 'reopen_source_event'), handler)
+  end  
+end)
+
+script.on_load(function()
+  if script.active_mods['RecipeBook'] then
+    script.on_event(remote.call('RecipeBook', 'reopen_source_event'), handler)
+  end  
+end)
+```
+
 ### reopen_source_event
 This event is called when the back button is clicked to reopen the "source" of the history. For example, when you click something in Recipe Book's search GUI and it opens the info GUI, the search GUI is marked as the "source", so when you click the back button, it will reopen that GUI. You can use this event to re-open your GUI in this manner.
 #### Event table
