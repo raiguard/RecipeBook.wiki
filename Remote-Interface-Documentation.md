@@ -31,7 +31,7 @@ Events are used by calling the remote interface when registering a handler. The 
 ```LUA
 script.on_event(remote.call('RecipeBook', 'reopen_source_event'), handler)
 ```
-To avoid issues with mod load order, it is recommended that you register interface events in `on_init` and `on_load`. That way the interface is guaranteed to be loaded by the time you call it:
+As you can only call remote interfaces inside of events, unless you're registering it conditionally, the handler must be registered in `on_init` and `on_load`:
 ```LUA
 script.on_init(function()
   if script.active_mods['RecipeBook'] and remote.call('RecipeBook', 'version') == 1 then
@@ -54,7 +54,7 @@ This event is called when the back button is clicked to reopen the "source" of t
 
 ## source_data table
 The `source_data` table has a few required members:
-- mod_name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The name of your mod. This is used purely for matching purposes.
+- mod_name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The name of your mod. This is for matching purposes, so that your mod only reacts to events concerning it.
 - gui_name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: A name that you will use to identify which of your mod's GUIs to re-open (e.g. `main`, `quick-reference`).
 
 Beyond these, you can include as much or as little data as you would like, as per your needs.
