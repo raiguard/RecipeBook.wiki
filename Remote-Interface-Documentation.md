@@ -5,17 +5,17 @@ The remote interface is named `RecipeBook`.
 See the [Factorio documentation](https://lua-api.factorio.com/latest/LuaRemote.html) for instructions on using remote interfaces.
 
 ## Functions
-### open_info_gui
+### open_gui
 ```LUA
-remote.call('RecipeBook', 'open_info_gui', player_index, category, object_name[, source_data])
+remote.call('RecipeBook', 'open_gui', player_index, category, object[, source_data])
 ```
 
 Opens the recipe book to a given object.
 #### Parameters
 - player_index :: _[int](https://lua-api.factorio.com/latest/Builtin-Types.html#int)_: The player to open the GUI for.
-- category :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The category to open to. Must be one of `crafter`, `material`, or `recipe`.
-- object_name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The internal prototype name of the object to open to (e.g. `iron-plate` or `assembling-machine-3`).
-- source_data :: _[source_data](#source_data-table)_ (optional): Data to be provided when `reopen_source_event` is fired. Controls the behavior of the back button. See below for more information.
+- category :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The category to open to. Must be one of `crafter`, `material`, `recipe`, or 'recipe-quick-reference'.
+- object :: _[InfoObject](#infoobject)_: The object to open.
+- source_data :: _[SourceData](#sourcedata)_ (optional): Data to be provided when `reopen_source_event` is fired. Controls the behavior of the back button. See below for more information.
 
 ### version
 ```LUA
@@ -50,10 +50,16 @@ end)
 This event is called when the back button is clicked to reopen the "source" of the history. For example, when you click something in Recipe Book's search GUI and it opens the info GUI, the search GUI is marked as the "source", so when you click the back button, it will reopen that GUI. You can use this event to re-open your GUI in this manner.
 #### Event table
 - player_index :: _[int](https://lua-api.factorio.com/latest/Builtin-Types.html#int)_: The player whose GUI is being triggered.
-- source_data :: _[source_data](#source_data-table)_: The source_data table that you provided in [`open_info_gui`](#open_info_gui).
+- source_data :: _[SourceData](#sourcedata)_: The source_data table that you provided in [`open_info_gui`](#open_info_gui).
 
-## source_data table
-The `source_data` table has a few required members:
+## Concepts
+### InfoObject
+For the `crafter`, `recipe`, and `recipe-quick-reference` GUI types, InfoObject consists of a string that is the internal prototype name of the object you want to open. For `material`, it is a two-member array:
+- [1] :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The type of material - one of `fluid` or `item`.
+- [2] :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The material's internal prototype name (e.g. `iron-plate`, `assembling-machine-1`).
+
+### SourceData
+For `crafter`, `material`, and `recipe` GUI types - a table with the following required members:
 - mod_name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The name of your mod. This is for matching purposes, so that your mod only reacts to events concerning it.
 - gui_name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: A name that you will use to identify which of your mod's GUIs to re-open (e.g. `main`, `quick-reference`).
 
