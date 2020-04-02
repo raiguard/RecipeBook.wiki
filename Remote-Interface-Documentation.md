@@ -57,6 +57,10 @@ This event is called when the back button is clicked to reopen the "source" of t
 For the `crafter`, `recipe`, and `recipe-quick-reference` GUI types, InfoObject consists of a string that is the internal prototype name of the object you want to open. For `material`, it is a two-member array:
 - [1] :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The type of material - one of `fluid` or `item`.
 - [2] :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The material's internal prototype name (e.g. `iron-plate`, `assembling-machine-1`).
+#### Examples
+Both of these are valid InfoObjects, depending on the GUI type:  
+`'iron-plate'`  
+`{'item', 'iron-plate'}`
 
 ### SourceData
 For `crafter`, `material`, and `recipe` GUI types - a table with the following required members:
