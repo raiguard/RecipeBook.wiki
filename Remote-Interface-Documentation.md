@@ -15,7 +15,7 @@ Checks to see if the provided object exists in the recipe book. _ALWAYS_ call th
 
 #### Parameters
 - class :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: One of `fluid`, `item`, or `recipe`.
-- name :: _[InfoObject](#infoobject)_: The name of the `fluid`, `item`, or `recipe` to check.
+- name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The name of the `fluid`, `item`, or `recipe` to check.
 
 #### Returns
 - valid :: _[boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: Whether or not the object is valid. If it is not valid, _do not_ call `open_page`!
