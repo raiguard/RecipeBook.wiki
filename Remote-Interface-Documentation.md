@@ -31,7 +31,7 @@ Opens the recipe book to a given page.
 #### Parameters
 - player_index :: _[int](https://lua-api.factorio.com/latest/Builtin-Types.html#int)_: The player to open the GUI for.
 - class :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: One of `fluid`, `item`, or `recipe`.
-- name :: _[InfoObject](#infoobject)_: The name of the `fluid`, `item`, or `recipe` to open.
+- name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The name of the `fluid`, `item`, or `recipe` to open.
 
 ### version
 ```lua
