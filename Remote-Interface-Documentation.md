@@ -6,21 +6,6 @@ See the [Factorio documentation](https://lua-api.factorio.com/latest/LuaRemote.h
 
 ## Functions
 
-### check_obj_valid
-```lua
-remote.call("RecipeBook", "check_obj_valid", class, name)
-```
-
-Checks to see if the provided object exists in the recipe book. _ALWAYS_ call this function before using `open_page`. If you provide an invalid object to `open_page`, the mod will crash!
-
-#### Parameters
-- class :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: One of `fluid`, `item`, or `recipe`.
-- name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The name of the `fluid`, `item`, or `recipe` to check.
-
-#### Returns
-- valid :: _[boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: Whether or not the object is valid. If it is not valid, _do not_ call `open_page`!
-- error_message :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: A short description of the problem.
-
 ### open_page
 ```lua
 remote.call("RecipeBook", "open_page", player_index, class, name)
@@ -32,6 +17,10 @@ Opens the recipe book to a given page.
 - player_index :: _[int](https://lua-api.factorio.com/latest/Builtin-Types.html#int)_: The player to open the GUI for.
 - class :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: One of `fluid`, `item`, or `recipe`.
 - name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The name of the `fluid`, `item`, or `recipe` to open.
+
+#### Returns
+- was_opened :: _[boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: Whether or not the page was actually opened. If this is `false`, the page was not opened.
+- error_message :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_ (optional): A short description of the problem, if `was_opened` is `false`.
 
 ### version
 ```lua
