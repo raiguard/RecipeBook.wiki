@@ -1,5 +1,7 @@
 The remote interface is named `RecipeBook`.
 
+The current interface version is `4`.
+
 **HOW-TO:**
 
 See the [Factorio documentation](https://lua-api.factorio.com/latest/LuaRemote.html) for instructions on using remote interfaces.
