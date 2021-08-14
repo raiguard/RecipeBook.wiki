@@ -17,7 +17,7 @@ Opens the recipe book to a given page.
 
 #### Parameters
 - player_index :: _[int](https://lua-api.factorio.com/latest/Builtin-Types.html#int)_: The player to open the GUI for.
-- class :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: One of `crafter`, `fluid`, `item`, `recipe`, or `technology`.
+- class :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: One of `crafter`, `fluid`, `fuel_category`, `group`, `item`, `lab`, `mining_drill`, `offshore_pump`, `recipe`, `recipe_category`, `resource`, `resource_category`, or `technology`.
 - name :: _[string](https://lua-api.factorio.com/latest/Builtin-Types.html#string)_: The name of the object to open.
 
 #### Returns
